@@ -1,7 +1,7 @@
 # porta
 
-A small C++20 base library: logging, environment flags, whole-file reads and a binary stream. It has
-no dependencies beyond the standard library.
+A small C++20 base library: logging, environment flags, whole-file reads, a binary stream and plain
+vector types. It has no dependencies beyond the standard library.
 
 The other [Project Milan](https://github.com/Project-Milan) libraries are built on it, so that they
 log, read their settings and parse bytes the same way.
@@ -17,6 +17,7 @@ log, read their settings and parse bytes the same way.
 | `porta/flag.hpp` | Environment variables as named, typed, read-once values |
 | `porta/binary_stream.hpp` | A bounds-checked little-endian reader, and the matching writer |
 | `porta/file_io.hpp` | Reading a whole file in one call |
+| `porta/vec.hpp` | Plain `Vec2` and `Vec3` value types, shared so libraries agree on them |
 | `porta/thread_name.hpp` | Naming threads for profilers and debuggers |
 | `porta/lifetime.hpp` | `PORTA_LIFETIMEBOUND`, so Clang rejects a dangling temporary |
 | `porta/safe_buffers.hpp` | Fences for code built with Clang's `-Wunsafe-buffer-usage` |

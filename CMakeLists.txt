@@ -36,6 +36,10 @@ if(PORTA_BUILD_TESTS)
     add_executable(binary_stream_tests tests/binary_stream_tests.cpp)
     target_link_libraries(binary_stream_tests PRIVATE porta::porta)
     add_test(NAME binary_stream_tests COMMAND binary_stream_tests)
+
+    add_executable(vec_tests tests/vec_tests.cpp)
+    target_link_libraries(vec_tests PRIVATE porta::porta)
+    add_test(NAME vec_tests COMMAND vec_tests)
 endif()
 
 include(GNUInstallDirs)
