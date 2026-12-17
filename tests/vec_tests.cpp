@@ -1,4 +1,5 @@
 // porta::Vec3: arithmetic, products, length and normalisation.
+#include "porta/image.hpp"
 #include "porta/vec.hpp"
 
 #include <cmath>
@@ -25,6 +26,18 @@ int main() {
     const porta::Vec3 a{1, 2, 3};
     const porta::Vec3 b{4, -5, 6};
     check(same(porta::Vec3(), {0, 0, 0}), "a default vector is zero");
+    const porta::Vec4 four;
+    check(four.x == 0 && four.y == 0 && four.z == 0 && four.w == 0, "a default four-component vector is zero");
+
+    porta::Image image;
+    check(!image.valid(), "an empty image is not valid");
+    image.width = 2;
+    image.height = 3;
+    image.rgba.assign(2 * 3 * 4, 0);
+    check(image.valid(), "an image with four bytes a pixel is valid");
+    image.rgba.pop_back();
+    check(!image.valid(), "one whose bytes do not match its size is not");
+
     check(same(a + b, {5, -3, 9}) && same(a - b, {-3, 7, -3}), "sum and difference");
     check(same(a * 2.0f, {2, 4, 6}), "scaling");
     check(porta::dot(a, b) == 12.0f, "dot product");
